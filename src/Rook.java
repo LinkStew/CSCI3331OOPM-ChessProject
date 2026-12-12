@@ -1,44 +1,44 @@
 import java.util.ArrayList;
 
 public class Rook extends ChessPiece {
-    private Color color;
 
     // Image includes part of file name based off the piece
     // The rest of the file name is based off the tile
-    private String ImageB = "Rook_Black";
-    private String ImageW = "Rook_White";
 
     public Rook(Color c) {
-        super(c);
-        this.color = c;
+        super(c, "Black Rook", "White Rook");
     }
 
     @Override
-    public ArrayList<Position<Integer, Integer>> getPossibleMoves(
-            int x, int y) {
-        ArrayList<Position<Integer, Integer>> moves =
-                new ArrayList<Position<Integer, Integer>>();
+    public ArrayList<Position<Integer, Integer>> getPossibleMoves(int x, int y) {
+        ArrayList<Position<Integer, Integer>> moves = new ArrayList<Position<Integer, Integer>>();
 
-        for (int step = 1; step < 8; step++) {
-            if (withinBoard(x + step, y)) {
-                moves.add(new Position<Integer, Integer>(
-                        x + step, y));
+        int step = 1;
+        while (step < 8) {
+            int rightX = x + step;
+            int leftX = x - step;
+            int upY = y + step;
+            int downY = y - step;
+
+            // directly forward
+            if (withinBoard(x, upY)) {
+                moves.add(new Position<Integer, Integer>(x, upY));
             }
 
-            if (withinBoard(x - step, y)) {
-                moves.add(new Position<Integer, Integer>(
-                        x - step, y));
+            // directly backwards
+            if (withinBoard(x, downY)) {
+                moves.add(new Position<Integer, Integer>(x, downY));
             }
 
-            if (withinBoard(x, y + step)) {
-                moves.add(new Position<Integer, Integer>( 
-                        x, y + step));
+            if (withinBoard(rightX, y)) {
+                moves.add(new Position<Integer, Integer>(rightX, y));
             }
 
-            if (withinBoard(x, y - step)) {
-                moves.add(new Position<Integer, Integer>(
-                        x, y - step));
+            if (withinBoard(leftX, y)) {
+                moves.add(new Position<Integer, Integer>(leftX, y));
             }
+
+            step++;
         }
 
         return moves;

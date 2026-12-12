@@ -9,23 +9,29 @@ abstract class ChessPiece {
         this.color = c;
     }
 
+    public ChessPiece(Color c, String imageB, String imageW) {
+        this.color = c;
+        this.ImageB = imageB;
+        this.ImageW = imageW;
+    }
+
     abstract ArrayList<Position<Integer, Integer>> getPossibleMoves(int x, int y);
 
-     public String getImage(){
-        if(color == Color.Black){
+    public Color getColor() {
+        return this.color;
+    }
+
+    public String getImage() {
+        if (color == Color.Black) {
             return ImageB;
         }
         return ImageW;
-        
     }
 
-     public boolean withinBoard(int x, int y) {
-        if(x > 8 || x < 0 || y > 8 || y < 0 ){
+    public boolean withinBoard(int x, int y) {
+        if (x > 7 || x < 0 || y > 7 || y < 0) {
             return false;
         }
         return true;
-
     }
-        
-    
 }

@@ -1,35 +1,30 @@
 import java.util.ArrayList;
 
 public class Knight extends ChessPiece {
-    private Color color;
 
     // Image includes part of file name based off the piece
     // The rest of the file name is based off the tile
-    private String ImageB = "Knight_Black";
-    private String ImageW = "Knight_White";
 
     public Knight(Color c) {
-        super(c);
-        this.color = c;
+        super(c, "Black Knight", "White Knight");
     }
 
     @Override
-    public ArrayList<Position<Integer, Integer>> getPossibleMoves(
-            int x, int y) {
-        ArrayList<Position<Integer, Integer>> moves =
-                new ArrayList<Position<Integer, Integer>>();
+    public ArrayList<Position<Integer, Integer>> getPossibleMoves(int x, int y) {
+        ArrayList<Position<Integer, Integer>> moves = new ArrayList<Position<Integer, Integer>>();
 
-        int[] xMoves = {1, 1, -1, -1, 2, 2, -2, -2};
-        int[] yMoves = {2, -2, 2, -2, 1, -1, 1, -1};
+        int[] xMoves = { 1, 1, -1, -1, 2, 2, -2, -2 };
+        int[] yMoves = { 2, -2, 2, -2, 1, -1, 1, -1 };
 
-        for (int index = 0; index < xMoves.length; index++) {
-            if (withinBoard(
-                    x + xMoves[index],
-                    y + yMoves[index])) {
-                moves.add(new Position<Integer, Integer>( 
-                        x + xMoves[index],
-                        y + yMoves[index])); 
+        int index = 0;
+        while (index < xMoves.length) {
+            int newX = x + xMoves[index];
+            int newY = y + yMoves[index];
+
+            if (withinBoard(newX, newY)) {
+                moves.add(new Position<Integer, Integer>(newX, newY));
             }
+            index++;
         }
 
         return moves;
