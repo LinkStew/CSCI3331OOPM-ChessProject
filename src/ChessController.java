@@ -1,10 +1,14 @@
 import java.util.ArrayList;
+import java.util.Stack;
 
 public class ChessController {
     private ArrayList<ChessPiece> wPieces;
     private ArrayList<ChessPiece> bPieces;
     private Tiles[] tiles;
     private boolean turn;
+
+    public record Move(ChessPiece movedPiece, ChessPiece capturedPiece, int startX, int startY, int endX, int endY, boolean wasPromoted) {}
+    Stack<Move> moveStack = new Stack<>();
 
     private ChessPiece selectedPiece;
     private int selectedX;
@@ -76,6 +80,12 @@ public class ChessController {
         addPiece(new Bishop(Color.Black), 5, 7);
         addPiece(new Knight(Color.Black), 6, 7);
         addPiece(new Rook(Color.Black), 7, 7);
+
+        moveStack.clear();
+    }
+
+    public void undoMove() {
+
     }
 
     private void addPiece(ChessPiece piece, int x, int y) {
@@ -152,9 +162,22 @@ public class ChessController {
     public void movePiece(ChessPiece piece) {
         Tiles startTile = getTile(this.selectedX, this.selectedY);
         Tiles endTile = getTile(this.targetX, this.targetY);
+        boolean wasPromoted = false;
+        ChessPiece endPiece = endTile.getPiece();
+        
+
+        if (piece instanceof Pawn) {
+            if ((piece.getColor() == Color.White && this.targetY == 7)
+                    || (piece.getColor() == Color.Black && this.targetY == 0)) {
+                wasPromoted = true;
+            }
+        }
+
+        Move move = new Move(piece, endPiece, selectedX, selectedY, targetX, targetY, wasPromoted);
+        moveStack.push(move);
 
         if (endTile.containsPiece()) {
-            removePiece(endTile.getPiece());
+            removePiece(endPiece);
         }
 
         startTile.removePiece();

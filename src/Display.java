@@ -1,4 +1,3 @@
-import javafx.beans.value.ChangeListener;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
@@ -58,7 +57,7 @@ public class Display {
         undo.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent e) {
-                // control.undo or whatever
+                // TODO: control.undoMove
                 updateBoard();
             }
         });
