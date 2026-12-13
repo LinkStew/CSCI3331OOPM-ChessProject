@@ -6,7 +6,7 @@ public class Pawn extends ChessPiece {
     // The rest of the file name is based off the tile
 
     public Pawn(Color c) {
-        super(c, "Black Pawn", "White Pawn");
+        super(c, "Black Pawn", "White Pawn", "HL Black Pawn", "HL White Pawn");
     }
 
     @Override

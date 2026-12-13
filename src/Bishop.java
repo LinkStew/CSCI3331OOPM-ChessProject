@@ -7,7 +7,7 @@ public class Bishop extends ChessPiece {
     // The rest of the file name is based off the tile
 
     public Bishop(Color c) {
-        super(c, "Black Bishop", "White Bishop");
+        super(c, "Black Bishop", "White Bishop", "HL Black Bishop", "HL White Bishop");
     }
 
     @Override

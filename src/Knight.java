@@ -6,7 +6,7 @@ public class Knight extends ChessPiece {
     // The rest of the file name is based off the tile
 
     public Knight(Color c) {
-        super(c, "Black Knight", "White Knight");
+        super(c, "Black Knight", "White Knight", "HL Black Knight", "HL White Knight");
     }
 
     @Override

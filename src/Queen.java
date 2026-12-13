@@ -6,7 +6,7 @@ public class Queen extends ChessPiece {
     // The rest of the file name is based off the tile
 
     public Queen(Color c) {
-        super(c, "Black Queen", "White Queen");
+        super(c, "Black Queen", "White Queen", "HL Black Queen", "HL White Queen");
     }
 
     @Override

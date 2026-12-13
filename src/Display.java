@@ -1,7 +1,9 @@
 import javafx.beans.value.ChangeListener;
+import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -19,6 +21,9 @@ public class Display {
     private Label turnLabel;
     private StackPane[][] tilePanes;
 
+    private Button reset;
+    private Button undo;
+
     private static final double BOARD_DISPLAY_WIDTH = 672;
     private static final double BOARD_DISPLAY_HEIGHT = 711;
     private static final double TILE_SIZE = 75.68;
@@ -32,12 +37,23 @@ public class Display {
         this.grid = new GridPane();
         this.tilePanes = new StackPane[8][8];
         this.turnLabel = new Label("It's White's turn!");
+        this.reset = new Button("Reset");
+        this.undo = new Button("Undo");
 
         this.turnLabel.setStyle(
                 "-fx-text-fill: black; -fx-font-size: 16px; -fx-font-weight: bold;");
 
-        this.playerTurn = new HBox(this.turnLabel);
+        this.playerTurn = new HBox(this.reset, this.undo, this.turnLabel);
         this.playerTurn.setAlignment(Pos.CENTER);
+        this.playerTurn.setSpacing(15);
+
+        reset.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent e) {
+                control.setupBoard();
+                updateBoard();
+            }
+        });
 
         this.panel.setTop(this.playerTurn);
 

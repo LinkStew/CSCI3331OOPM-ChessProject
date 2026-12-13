@@ -135,7 +135,14 @@ public class ChessController {
     }
 
     public void selectPiece(ChessPiece piece) {
+        if (this.selectedPiece != null) {
+            this.selectedPiece.setUnselect();
+        }
         this.selectedPiece = piece;
+        if (this.selectedPiece != null) {
+            this.selectedPiece.setSelect();
+        }
+
         if (piece == null) {
             this.selectedX = -1;
             this.selectedY = -1;

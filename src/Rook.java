@@ -6,7 +6,7 @@ public class Rook extends ChessPiece {
     // The rest of the file name is based off the tile
 
     public Rook(Color c) {
-        super(c, "Black Rook", "White Rook");
+        super(c, "Black Rook", "White Rook", "HL Black Rook", "HL White Rook");
     }
 
     @Override
