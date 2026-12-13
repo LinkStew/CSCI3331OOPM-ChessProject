@@ -85,7 +85,34 @@ public class ChessController {
     }
 
     public void undoMove() {
+        if (moveStack.isEmpty()) {
+            return;
+        }
 
+        Move previousMove = moveStack.pop();
+        ChessPiece captured = previousMove.capturedPiece();
+        selectPiece(null);
+
+
+        if (previousMove.wasPromoted()) {// if wasPromoted was true
+            ChessPiece promotedPiece = getTile(previousMove.endX(), previousMove.endY()).getPiece();
+            removePiece(promotedPiece);
+            addPiece(previousMove.movedPiece(), previousMove.startX(), previousMove.startY());
+        }
+
+        getTile(previousMove.startX(), previousMove.startY()).setPiece(previousMove.movedPiece());
+
+        if (captured != null) {
+            addPiece(captured, previousMove.endX(), previousMove.endY());
+        }
+
+        else {
+            getTile(previousMove.endX(), previousMove.endY()).removePiece();
+        }
+
+        this.turn = !this.turn;
+        this.gameOver = false;
+        updateGameStatus();
     }
 
     private void addPiece(ChessPiece piece, int x, int y) {
