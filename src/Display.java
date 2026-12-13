@@ -1,3 +1,4 @@
+import javafx.beans.value.ChangeListener;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
@@ -78,9 +79,22 @@ public class Display {
                                 if (!control.isGameOver()) {
                                     control.handleTileClick(tileX, 7 - tileY);
                                     updateBoard();
+                                    event.consume();
                                 }
                             }
                         });
+                
+                // we can use a lambda function here to pass in the ChangeListener parameters
+                // setStyle based off properties from the JavaFX CSS style guide, in this case the color
+                tile.hoverProperty().addListener( (value, hovered, hovering) -> {
+                    if (hovering) {
+                        tile.setStyle("-fx-background-color: rgba(255, 255, 255, 0.5)");
+                    }
+
+                    else { // if "hovered" / not hovering
+                        tile.setStyle("");
+                    }
+                });
 
                 this.grid.add(tile, x, row);
             }
