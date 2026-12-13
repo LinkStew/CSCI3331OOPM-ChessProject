@@ -10,14 +10,15 @@
             "name": "Current File",
             "request": "launch",
             "mainClass": "${file}",
-            "vmArgs": "--module-path \"${workspaceFolder}/App/javafx-sdk-22.0.2/lib\" --add-modules javafx.controls,javafx.fxml --enable-preview"
+            "vmArgs": "--module-path \"${workspaceFolder}/javafx-sdk-22.0.2/lib\" --add-modules javafx.controls,javafx.fxml --enable-preview"
         },
         {
             "type": "java",
             "name": "App",
             "request": "launch",
             "mainClass": "App",
-            "projectName": "App_33ff451e"
+            "projectName": "App_33ff451e",
+            "vmArgs": "--module-path \"${workspaceFolder}/javafx-sdk-22.0.2/lib\" --add-modules javafx.controls,javafx.fxml --enable-preview"
         }
     ]
 }
