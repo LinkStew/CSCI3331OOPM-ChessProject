@@ -43,7 +43,7 @@ public class Display {
         this.turnLabel.setStyle(
                 "-fx-text-fill: black; -fx-font-size: 16px; -fx-font-weight: bold;");
 
-        this.playerTurn = new HBox(this.reset, this.undo, this.turnLabel);
+        this.playerTurn = new HBox(this.reset, this.turnLabel, this.undo);
         this.playerTurn.setAlignment(Pos.CENTER);
         this.playerTurn.setSpacing(15);
 
@@ -51,6 +51,14 @@ public class Display {
             @Override
             public void handle(ActionEvent e) {
                 control.setupBoard();
+                updateBoard();
+            }
+        });
+
+        undo.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent e) {
+                // control.undo or whatever
                 updateBoard();
             }
         });
